@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Xunit;
 using ZeroAlloc.TestHelpers;
@@ -85,6 +86,7 @@ public sealed class TrimmedPoolTests
             s_buffer = null;
         }
 
+        [SuppressMessage("Design", "MA0055:Do not use finalizer", Justification = "The finalizer is the trim: it runs after every GC, as Gen2GcCallback does, which is what this test exercises.")]
         private sealed class Trim
         {
             ~Trim()
@@ -97,10 +99,4 @@ public sealed class TrimmedPoolTests
             }
         }
     }
-}
-
-[CollectionDefinition(Name, DisableParallelization = true)]
-public sealed class TrimmedPoolCollection
-{
-    public const string Name = "trimmed-pool";
 }
