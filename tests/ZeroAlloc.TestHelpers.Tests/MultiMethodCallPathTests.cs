@@ -66,7 +66,7 @@ public sealed class MultiMethodCallPathTests
 
     private static async Task Async<T>() where T : struct
     {
-        var perCall = await AllocationGate.MeasureBytesPerCallAsync(Iterations, static () => new ValueTask<int>(Chain<T>.Run(1)));
+        var perCall = await AllocationGate.MeasureBytesPerCallAsync(Iterations, static () => new ValueTask<int>(Chain<T>.Run(1))).ConfigureAwait(false);
         Assert.True(perCall == 0, $"measured {perCall} B/call, tier-0 boxing is {Methods * 24} B/call");
     }
 

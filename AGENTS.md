@@ -82,6 +82,8 @@ The full suite takes about a minute on `net11.0` because the gates wait for tier
 ## Conventions and gotchas
 
 - Warnings are errors, and `RS0016` and `RS0017` too. `LangVersion` is `latest`, `Nullable` is enabled.
+- Every project builds with Meziantou.Analyzer, Roslynator.Analyzers and ZeroAlloc.Analyzers from
+  `Directory.Build.props`. Fix what they report; a suppression needs a `Justification`.
 - Package versions live in `Directory.Packages.props` (central management). The `TestHelpers` package is a
   `DevelopmentDependency` with `SuppressDependenciesWhenPacking`: consumers get no dependency edge.
 - The snapshot tests write and delete files in the shared `Snapshots` folder. `TestTfmsInParallel` is

@@ -277,9 +277,3 @@ public sealed class AsyncAllocationGateTests
         int IValueTaskSource<int>.GetResult(short token) => _core.GetResult(token);
     }
 }
-
-[CollectionDefinition(Name, DisableParallelization = true)]
-public sealed class ProcessWideCollection
-{
-    public const string Name = "process-wide-allocation";
-}
