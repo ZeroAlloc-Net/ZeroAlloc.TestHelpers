@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/ZeroAlloc-Net/ZeroAlloc.TestHelpers/compare/v1.10.1...v1.10.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* build with the strict analyzer set of the other libraries ([bfa7a7f](https://github.com/ZeroAlloc-Net/ZeroAlloc.TestHelpers/commit/bfa7a7fbb821af76be4815178468579c215d06af)), refs [#131](https://github.com/ZeroAlloc-Net/ZeroAlloc.TestHelpers/issues/131)
+
 ## [1.10.1](https://github.com/ZeroAlloc-Net/ZeroAlloc.TestHelpers/compare/v1.10.0...v1.10.1) (2026-11-14)
 
 
